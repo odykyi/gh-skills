@@ -183,6 +183,7 @@ mistake seen twice becomes a lint rule, a type constraint, a test or a skill edi
 - Bypass branch protection only through `scripts/admin-merge.sh`, on a standing
   user instruction, for a PR whose local gates passed.
 - Push normally. A branch that cannot be pushed normally is reported.
+- Fork PRs: push to the fork (the PR's head repository), never to a new branch on the base repository, then confirm `headRefOid` on GitHub equals the pushed commit. A stray branch on the base repository is deleted at once and reported.
 - Keep a human review on irreversible changes (migrations, release and publish
   workflows, secrets).
 - Fork code is untrusted. Owners run the repository's own gates, nothing the PR
