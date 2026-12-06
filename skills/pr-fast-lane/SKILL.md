@@ -63,8 +63,9 @@ What the script does for each PR:
    in when `DIRTY` or `BEHIND`, rebuild generated files, fix the PR's own red job,
    resolve every review thread, run the gates, post the evidence, return `QUEUED`
    when ready or one named blocker.
-2. **Land** (one at a time, because every merge moves the base). Re-read the merge
-   state, merge, confirm `MERGED` from GitHub. A PR that went `DIRTY` again returns
+2. **Land** (one at a time, because every merge moves the base). Wait until every test
+   job on the current head has finished green (a pending test is not green), re-read the
+   merge state, merge, confirm `MERGED` from GitHub. A PR that went `DIRTY` again returns
    to step 1, up to `maxRounds`.
 3. **Verify** (a different agent). Re-read GitHub and confirm or refute the claim.
    An unverified claim is reported as unverified, never as done.

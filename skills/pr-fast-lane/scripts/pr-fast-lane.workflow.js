@@ -77,6 +77,7 @@ Do NOT merge in this step. Return outcome QUEUED when the PR is ready to land, o
 ${RULES}`
 
 const landPrompt = pr => `Land PR ${repo}#${pr.number} now. Read gh pr view ${pr.number} --repo ${repo} --json state,mergeStateStatus,headRefOid,reviewDecision first.
+- Every test job (the repository's unit-test checks, on every platform it runs) must be COMPLETED and green on the current head. A job still queued or in progress is not green: wait for it with gh pr checks ${pr.number} --repo ${repo} --watch, never merge on a pending test. Only the known baseline failures may be red.
 - If it is not CLEAN, UNSTABLE with only the known failures, or HAS_HOOKS, do not merge: return outcome FAIL with the merge state in reason (the owner will fix it again).
 - Otherwise run gh pr merge ${pr.number} --repo ${repo} --${strategy}. If the repo uses a merge queue and the command only enqueues, confirm the PR is in the queue.
 - Read the state again from GitHub and return MERGED only when state is MERGED; QUEUED when it sits in a merge queue.
